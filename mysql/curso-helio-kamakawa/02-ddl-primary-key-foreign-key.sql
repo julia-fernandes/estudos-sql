@@ -1,22 +1,22 @@
-USE VAREJO;
+USE cidades;
 
-CREATE TABLE CIDADE(
-	ID INT NOT NULL,
-    NOME VARCHAR(200) NOT NULL,
-    ATIVO CHAR(1) NOT NULL DEFAULT 'A',
-    DATA_CADASTRO DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    ID_ESTADO INT NOT NULL,
+CREATE TABLE cidade(
+	id INT NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(200) NOT NULL,
+    ativo CHAR(1) NOT NULL DEFAULT 'A',
+    data_cadastro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id_estado INT NOT NULL,
     
     -- primary key: identificador único de cada registro da tabela
-    CONSTRAINT PK_CIDADE PRIMARY KEY(ID),
+    CONSTRAINT pk_cidade PRIMARY KEY(id),
     
     -- foreign key: chave estrangeira, identificador(pk) de outra tabela, presente na atual,  que estabelece o vínculo entre elas
-    CONSTRAINT FK_ESTADO FOREIGN KEY(ID_ESTADO) REFERENCES ESTADO(ID),
+    CONSTRAINT fk_estado FOREIGN KEY(id_estado) REFERENCES estado(id),
     
     -- a combinação de ambos os atributos deve ser única para cada registro -> impede cadastrar Belém-PA duas vezes, mas permite Belém-AL
-    CONSTRAINT CIDADE_UNICA UNIQUE(NOME, ID_ESTADO),
+    CONSTRAINT cidade_unica UNIQUE(nome, id_estado),
     
-    CHECK(ATIVO IN('A', 'I'))
+    CHECK(ativo IN('A', 'I'))
 );
 
 -- para descobrir o nome da constraint check que não foi nomeada em sua criação
